@@ -1,0 +1,76 @@
+#viewer-status { position: fixed; top: 20%; left: 10%; right: 10%; padding: 1.5rem; background: #f8fafc; color: #222; font: 18px/1.6 system-ui; z-index: 10000; white-space: pre-wrap; }
+#viewer-controls { position: fixed; top: 6px; right: 8px; z-index: 30; display: flex; gap: 5px; opacity: .25; }
+#viewer-controls:hover, #viewer-controls:focus-within { opacity: 1; }
+#viewer-controls[hidden], #viewer-search[hidden], #viewer-controls button[hidden] { display: none; }
+#viewer-controls a, #viewer-controls button { font: 12px system-ui; color: #222; background: #f1f5f9; border: 1px solid #94a3b8; border-radius: 4px; padding: 5px 8px; cursor: pointer; text-decoration: none; }
+#viewer-panel { width: min(650px, 85vw); max-height: 75vh; border: 1px solid #94a3b8; border-radius: 10px; padding: 20px; background: #f8fafc; color: #222; font: 16px/1.5 system-ui; }
+#viewer-panel::backdrop { background: #0008; }
+#viewer-panel header { display: flex; justify-content: space-between; align-items: center; }
+#viewer-panel h2 { font: bold 20px system-ui; margin: 0 0 15px; }
+#viewer-panel button { cursor: pointer; }
+#viewer-close { font: 24px system-ui; border: 0; background: transparent; }
+#viewer-search { box-sizing: border-box; width: 100%; padding: 10px; font: 16px system-ui; }
+#viewer-results { padding: 0; list-style: none; }
+#viewer-results button { width: 100%; text-align: left; border: 0; border-bottom: 1px solid #ddd; background: transparent; padding: 10px; font: 16px/1.4 system-ui; color: #174ca1; }
+#viewer-results small { display: block; color: #555; }
+.remark-presenter-mode #viewer-controls { display: none; }
+@media print { #viewer-controls, #viewer-panel, #viewer-status { display: none !important; } }
+
+
+/* Keep the topic list inside the slide for scaling, presenter view and print. */
+.remark-slide-content.with-progress {
+  position: relative;
+  padding: 1em 2em 1em 24%;
+  font-size: 24px;
+}
+.remark-slide-content.with-progress h1 {
+  font-size: 36.3px;
+  margin: .4em 0 .55em;
+}
+.with-progress .lecture-progress {
+  position: absolute;
+  box-sizing: border-box;
+  inset: 7% auto 7% 0;
+  width: 21%;
+  margin: 0;
+  padding: 0 1em;
+  border-right: 2px solid var(--ctp-latte-surface1, #bcc0cc);
+  list-style: none;
+  text-align: left;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ctp-latte-subtext0, #6c6f85);
+}
+.lecture-progress li {
+  padding: .38em .5em;
+  margin: 0 0 .3em;
+  overflow-wrap: anywhere;
+}
+.lecture-progress li[aria-current] {
+  font-weight: 700;
+  color: var(--ctp-latte-blue, #1e66f5);
+  background: var(--ctp-latte-mantle, #e6e9ef);
+  box-shadow: inset 4px 0 currentColor;
+}
+
+.lecture-progress .progress-title {
+  font: 700 1em/1.25 var(--head-font, sans-serif);
+  margin: 0 0 .85em .5em;
+  color: var(--text-content);
+  overflow-wrap: anywhere;
+}
+.lecture-progress ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.python-demo {
+  display: block;
+  width: 100%;
+  height: 405px;
+  border: 1px solid var(--table-line);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.python-demo + p { font-size: .8em; margin-top: .4em; }

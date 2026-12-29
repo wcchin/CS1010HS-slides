@@ -1,0 +1,144 @@
+/* Reuse the existing slide layout. Colours follow CS2040HS classroom decks. */
+@import url('./Catppuccin.css');
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/Montserrat-Italic-VariableFont_wght.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/Montserrat-VariableFont_wght.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Quicksand';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('./fonts/Quicksand-Variable.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/SourceSans3-Variable.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/SourceSans3-Italic-Variable.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/SourceCodePro-Variable.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Source Code Pro';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./fonts/SourceCodePro-Italic-Variable.ttf') format('truetype');
+}
+:root {
+    --round-font: 'Quicksand', system-ui, sans-serif;
+    --head-font: 'Montserrat', system-ui, sans-serif;
+    --main-font: 'Source Sans 3', system-ui, sans-serif;
+    --mono-font: 'Source Code Pro', monospace;
+    /* Main slide backgrounds */
+    --bg-content: #F3F4F7;
+    --bg-inversed: #1A1B26;
+    --bg-external: #24283B;
+
+    /* Main text */
+    --text-content: #343B58;
+    --text-inversed: #F4F5F9;
+
+    /* Neutral colours */
+    --white-color: #FFFFFF;
+    --black-color: #1F2335;
+    --grey-color: #6172B0;
+    --light-grey-color: #A8AEC8;
+
+    /* Accent colours */
+    --red-color: #F52A65;
+    --orange-color: #B15C00;
+    --blue-color: #2E7DE9;
+
+    --green-color: #587539;
+    --cyan-color: #007197;
+    --purple-color: #9854F1;
+    --yellow-color: #8C6C3E;
+
+    /* Highlighted text */
+    --text-highlight-bg: #D9E2F5;
+    --text-highlight: #1F2335;
+
+    /* Inline code and code blocks */
+    --code-bg: #E6E8EF;
+    --code-text: #343B58;
+    --code-highlight: #2E7DE933;
+
+	/* Tables — Tokyo Night Day */
+	--table-head-bg: #2E7DE92E;
+	--table-data-bg: #E1E2E7;
+	--table-data-alt-bg: #DADBE0;
+	--table-line: #A8AEC4;
+}
+
+.with-progress .lecture-progress {
+  border-color: var(--light-grey-color);
+  color: var(--text-content);
+}
+.lecture-progress li[aria-current] {
+  color: var(--blue-color);
+  background: var(--text-highlight-bg);
+}
+.remark-slide-content .remark-code,
+.remark-slide-content .remark-inline-code {
+  font-family: var(--mono-font);
+  background-color: var(--code-bg);
+}
+
+/* Text and fill need separate colours, including code inside cells. */
+.remark-slide-content table th {
+  color: #fff;
+  background: var(--text-content);
+  border-color: var(--grey-color);
+}
+.remark-slide-content table td {
+  color: var(--black-color);
+}
+.remark-slide-content table :is(th, td) :is(code, a) {
+  color: inherit;
+  background: transparent;
+}
+
+.remark-slide-content .callout {
+  font-family: var(--round-font);
+  font-weight: 600;
+  color: var(--text-content);
+  background: var(--text-highlight-bg);
+  border-left: 4px solid var(--blue-color);
+  padding: .28em .65em;
+  display: inline-block;
+}
+.remark-slide-content .remark-code,
+.remark-slide-content .remark-inline-code {
+  font-variant-ligatures: none;
+}
+.remark-slide-content.diagram .remark-code.text {
+  line-height: 1;
+  letter-spacing: normal;
+}
